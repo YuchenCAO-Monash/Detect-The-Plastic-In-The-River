@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT5225-Yuchen</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar glass-effect">
+        <div class="nav-content">
+            <h2>Detect The Plastic In The River</h2>
+            <p>Done by Yuchen</p>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="workspace">
+            <div class="card upload-card" id="upload-area">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <div class="upload-content">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <h3>Click or Drag Image To Upload</h3>
+                    <p>Support Formats: JPG, PNG</p>
+                </div>
+            </div>
+
+            <div class="result-area" id="result-area" style="display: none;">
+                <div class="image-container card">
+                    <div id="loading-spinner" class="spinner" style="display: none;"></div>
+                    <img id="result-image" src="" alt="Detection Result">
+                </div>
+                
+                <div class="metrics-panel glass-effect">
+                    <h3>Inference Metrics</h3>
+                    <div class="metric-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">Objects Detected</span>
+                            <span class="metric-value" id="val-count">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Pre-process</span>
+                            <span class="metric-value" id="val-pre">0.0 ms</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Inference</span>
+                            <span class="metric-value" id="val-inf">0.0 ms</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Post-process</span>
+                            <span class="metric-value" id="val-post">0.0 ms</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="reset-btn" onclick="location.reload()">Upload Another Image</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
