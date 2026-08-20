@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fit5225-yuchen-a1-iac-arm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fit5225-yuchen-a1-iac-arm
+  template:
+    metadata:
+      labels:
+        app: fit5225-yuchen-a1-iac-arm
+    spec:
+      containers:
+        - name: fit5225-yuchen-a1-iac-arm
+          image: australia-southeast2-docker.pkg.dev/fit5225-a1-yuchen-iac-arm/fit5225-a1-yuchen-iac-arm/fit5225-a1-yuchen-iac-arm:v1
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8000
+
+          resources:
+            requests:
+              cpu: "1"
+              memory: "2Gi"
+            limits:
+              cpu: "1"
+              memory: "2Gi"
+
+          readinessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
